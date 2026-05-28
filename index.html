@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《出師表》多功能互動學習筆記</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for classic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Calligraphy style -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        .font-calligraphy {
+            font-family: 'Ma Shan Zheng', 'Noto Serif TC', serif;
+        }
+        .font-serif-tc {
+            font-family: 'Noto Serif TC', serif;
+        }
+        /* Custom scrollbar for refined look */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f4eb;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a63a2b;
+            border-radius: 3px;
+        }
+        /* Page transition */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Elegant shadow effect */
+        .ink-glow {
+            box-shadow: 0 4px 20px rgba(166, 58, 43, 0.08);
+        }
+        /* Map active zone glow */
+        .map-zone {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .map-zone:hover {
+            fill-opacity: 0.65;
+            stroke: #a63a2b;
+            stroke-width: 2.5px;
+            filter: drop-shadow(0px 0px 6px rgba(166, 58, 43, 0.3));
+        }
+    </style>
+</head>
+<body class="bg-[#faf7f0] text-[#3c352d] font-serif-tc min-h-screen flex flex-col selection:bg-[#a63a2b] selection:text-white">
+
+    <!-- TOP HEADER BAR (清雅米金配色) -->
+    <header class="bg-[#f2ede0] border-b border-[#e3dac9] px-6 py-4 flex flex-col lg:flex-row justify-between items-center gap-4 sticky top-0 z-50 shadow-sm">
+        <div class="flex items-center gap-3">
+            <span class="bg-[#a63a2b] text-white text-xs px-2.5 py-1 rounded font-bold">精選範文</span>
+            <h1 class="text-xl md:text-2xl font-bold tracking-wider text-[#2c2621] font-calligraphy">諸葛亮《出師表》極致學習筆記</h1>
+        </div>
+        <!-- Main Navigation Tabs -->
+        <nav class="flex flex-wrap gap-1.5 justify-center">
+            <button onclick="switchTab('cover')" class="tab-btn px-4 py-2 text-sm rounded transition-all duration-200 bg-[#a63a2b] text-white font-bold" id="btn-cover">
+                <i class="fa-solid fa-scroll mr-1"></i> 封面
+            </button>
+            <button onclick="switchTab('intro')" class="tab-btn px-4 py-2 text-sm rounded transition-all duration-200 text-[#5c5246] hover:bg-[#eae3d2]" id="btn-intro">
+                <i class="fa-solid fa-feather-pointed mr-1"></i> 背景與作者
+            </button>
+            <button onclick="switchTab('map')" class="tab-btn px-4 py-2 text-sm rounded transition-all duration-200 text-[#5c5246] hover:bg-[#eae3d2]" id="btn-map">
+                <i class="fa-solid fa-map-location-dot mr-1"></i> 三國形勢圖
+            </button>
+            <button onclick="switchTab('characters')" class="tab-btn px-4 py-2 text-sm rounded transition-all duration-200 text-[#5c5246] hover:bg-[#eae3d2]" id="btn-characters">
+                <i class="fa-solid fa-users mr-1"></i> 臣武群英譜
+            </button>
+            <button onclick="switchTab('text')" class="tab-btn px-4 py-2 text-sm rounded transition-all duration-200 text-[#5c5246] hover:bg-[#eae3d2]" id="btn-text">
+                <i class="fa-solid fa-book-open-reader mr-1"></i> 譯文與詞解
+            </button>
+            <button onclick="switchTab('methods')" class="tab-btn px-4 py-2 text-sm rounded transition-all duration-200 text-[#5c5246] hover:bg-[#eae3d2]" id="btn-methods">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> 寫作手法
+            </button>
+            <button onclick="switchTab('quiz')" class="tab-btn px-4 py-2 text-sm rounded transition-all duration-200 text-[#5c5246] hover:bg-[#eae3d2]" id="btn-quiz">
+                <i class="fa-solid fa-circle-question mr-1"></i> 題解與測驗
+            </button>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-8">
+
+        <!-- TAB: COVER (生動清雅封面設計) -->
+        <section id="tab-cover" class="tab-content active">
+            <div class="relative min-h-[70vh] rounded-2xl overflow-hidden border border-[#e3dac9] bg-gradient-to-b from-[#fdfbf7] to-[#f4f0e3] flex flex-col justify-between p-6 md:p-12 ink-glow">
+                <!-- Background decorative elements -->
+                <div class="absolute inset-0 opacity-40 pointer-events-none bg-[radial-gradient(#a63a2b_1px,transparent_1px)] [background-size:20px_20px]"></div>
+                <!-- Huge water-ink text in background -->
+                <div class="absolute right-10 bottom-10 text-9xl font-calligraphy text-[#a63a2b] opacity-5 select-none pointer-events-none hidden lg:block">鞠躬盡瘁</div>
+                
+                <!-- Cover Top Header -->
+                <div class="flex justify-between items-start z-10">
+                    <div>
+                        <span class="border border-[#a63a2b] text-[#a63a2b] text-xs px-3 py-1 rounded-full uppercase tracking-widest font-bold bg-[#fdfbf7]">Class Notes</span>
+                        <h4 class="text-xs text-[#7c705f] mt-2">DSE 中文十二篇範文系列</h4>
+                    </div>
+                    <div class="text-right text-[#7c705f] text-xs">
+                        <p>主編人：諸葛亮研究小組</p>
+                        <p>專屬互動學習媒介</p>
+                    </div>
+                </div>
+
+                <!-- Cover Title Area -->
+                <div class="my-auto py-8 text-center z-10 relative">
+                    <!-- Calligraphy Subtitle -->
+                    <p class="text-lg md:text-2xl text-[#5c5040] tracking-widest mb-4 font-calligraphy">臣亮言：先帝創業未半，而中道崩殂……</p>
+                    <!-- Giant Main Title -->
+                    <h1 class="text-5xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#2c2621] via-[#8c2d19] to-[#4a3f35] tracking-widest font-calligraphy py-4">
+                        出師表
+                    </h1>
+                    <!-- Decorative line -->
+                    <div class="w-32 h-0.5 bg-gradient-to-r from-transparent via-[#a63a2b] to-transparent mx-auto my-4"></div>
+                    <!-- Badges -->
+                    <p class="text-md md:text-xl text-[#8e7343] font-serif-tc font-bold tracking-widest">
+                        【極致精讀筆記 • 臨表涕零之章】
+                    </p>
+                    <p class="text-xs text-[#706452] mt-3 max-w-lg mx-auto leading-relaxed">
+                        本筆記結合「三國天下三分圖」、「諸葛武侯生平與文武群英譜」、「全文核心詞彙與手法精讀」，助你深度解構「表」中之情。
+                    </p>
+                </div>
+
+                <!-- Cover Bottom Info -->
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t border-[#e3dac9]/80 z-10">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full border border-[#a63a2b] flex items-center justify-center bg-[#fdfbf7]">
+                            <i class="fa-solid fa-shield-halved text-[#a63a2b] text-xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <h5 class="text-sm font-bold text-[#2c2621]">興復漢室 還於舊都</h5>
+                            <p class="text-xs text-[#706452]">── 諸葛武侯北伐決心與忠貞心跡</p>
+                        </div>
+                    </div>
+                    <!-- CTA Button -->
+                    <button onclick="switchTab('intro')" class="px-6 py-3 bg-[#a63a2b] hover:bg-[#be4332] text-white font-bold rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                        開啟學習之旅 <i class="fa-solid fa-circle-chevron-right ml-2 animate-pulse"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: INTRO & BACKGROUND -->
+        <section id="tab-intro" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left column: Author Bio -->
+                <div class="lg:col-span-5 bg-white rounded-xl border border-[#e3dac9] p-6 flex flex-col justify-between ink-glow">
+                    <div>
+                        <div class="flex items-center gap-3 border-b border-[#e3dac9] pb-4 mb-4">
+                            <span class="text-2xl text-[#a63a2b]"><i class="fa-solid fa-circle-user"></i></span>
+                            <h3 class="text-lg font-bold text-[#2c2621]">作者簡介：諸葛武侯</h3>
+                        </div>
+                        <!-- Author image frame -->
+                        <div class="w-full h-48 bg-[#faf7f0] rounded-lg border border-[#e3dac9] relative overflow-hidden mb-4 flex items-center justify-center">
+                            <div class="absolute inset-0 opacity-10 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?q=80&w=600&auto=format&fit=crop');"></div>
+                            <div class="text-center z-10">
+                                <span class="font-calligraphy text-5xl text-[#a63a2b] block mb-2">諸葛孔明</span>
+                                <span class="text-xs text-[#7c705f] tracking-widest">(公元 181 — 234)</span>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-sm text-[#5c5246]">
+                            <li><strong class="text-[#2c2621]">姓名與字：</strong>諸葛亮，字孔明，琅琊陽都（今山東省沂南縣）人。</li>
+                            <li><strong class="text-[#2c2621]">歷史尊稱：</strong>三國時期蜀漢丞相，死後諡為<span class="text-[#a63a2b] font-bold">「忠武侯」</span>，後世尊稱為「諸葛武侯」。</li>
+                            <li><strong class="text-[#2c2621]">隱居時號：</strong>早年躬耕於隆中，自比管仲、樂毅，被世人尊稱為「卧龍先生」。</li>
+                            <li><strong class="text-[#2c2621]">歷史功績：</strong>協助劉備實行《隆中對》，聯吳抗曹，奪取益州建立蜀漢。劉備死後輔佐幼主劉禪，勵精圖治、鞠躬盡瘁。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-[#faf7f0] p-3 rounded-lg border border-[#e3dac9]/60 mt-4 text-xs text-[#a63a2b] italic">
+                        「鞠躬盡瘁，死而後已」── 後世對其忠貞節操之最高評價。
+                    </div>
+                </div>
+
+                <!-- Right column: Text background & document explanation -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Title & Background Card -->
+                    <div class="bg-white rounded-xl border border-[#e3dac9] p-6 ink-glow">
+                        <div class="flex items-center gap-3 border-b border-[#e3dac9] pb-4 mb-4">
+                            <span class="text-2xl text-[#a63a2b]"><i class="fa-solid fa-feather-pointed"></i></span>
+                            <h3 class="text-lg font-bold text-[#2c2621]">《出師表》背景與題解</h3>
+                        </div>
+                        <p class="text-sm text-[#5c5246] leading-relaxed mb-4">
+                            蜀漢建興五年（公元 227），蜀漢在經歷劉備夷陵之戰大敗、喪失荊州等沉重打擊後，政權一度陷入危機。諸葛亮在內政治理有成、南方叛亂平定（五月渡瀘）且兵甲充足後，決定率兵北伐曹魏。臨行前，為了打消後主劉禪的懦弱與疑慮，特上此表，勸勉後主「廣開言路、賞罰公平、親賢遠佞」，並表明自己為國效忠的耿耿決心。
+                        </p>
+                        <!-- Form / 文體解釋 -->
+                        <div class="bg-[#faf7f0] p-4 rounded-lg border border-[#e3dac9] space-y-2">
+                            <h4 class="text-sm font-bold text-[#2c2621] flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#a63a2b]"></span> 文體特徵：什麼是「表」？
+                            </h4>
+                            <p class="text-xs text-[#7c705f] leading-relaxed">
+                                「表」是古代臣下向帝王上書陳情的一種官署文書。《文心雕龍》云：「章以謝恩，奏以按劾，表以陳情，議以執異。」表的主要特點是<strong>「動之以情」</strong>，其行文多具真摯、深切的個人感情成分。本文為《前出師表》（建興六年北伐前另呈有《後出師表》）。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Block -->
+                    <div class="bg-white rounded-xl border border-[#e3dac9] p-6 ink-glow">
+                        <h4 class="text-md font-bold text-[#2c2621] mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-[#a63a2b]"></i> 《出師表》與其他文章對比（常考點）
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#5c5246]">
+                            <div class="bg-[#faf7f0] p-3 rounded border border-[#e3dac9]">
+                                <span class="font-bold text-[#a63a2b] block mb-1">《出師表》：直接勸諭</span>
+                                諸葛亮以丞相（臣子）與長輩雙重身分，直接向後主劉禪提出治國意見，用詞切合，情真意切，毫不隱晦。
+                            </div>
+                            <div class="bg-[#faf7f0] p-3 rounded border border-[#e3dac9]">
+                                <span class="font-bold text-[#7c705f] block mb-1">《六國論》：借古諷今</span>
+                                蘇洵則是借六國賂秦而亡的史實，委婉且尖銳地勸諭北宋當政者，切勿採取向遼與西夏屈辱求和的外交政策。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: MAP & GEOGRAPHY -->
+        <section id="tab-map" class="tab-content">
+            <div class="bg-white rounded-xl border border-[#e3dac9] p-6 ink-glow">
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <!-- Left: SVG Interactive Map -->
+                    <div class="w-full lg:w-3/5 bg-[#faf7f0] rounded-xl p-4 border border-[#e3dac9] flex flex-col items-center justify-center relative">
+                        <div class="text-center mb-2">
+                            <h4 class="text-md font-bold text-[#2c2621] tracking-wider font-calligraphy">【三國鼎立與北伐形勢圖】</h4>
+                            <p class="text-xs text-[#7c705f]">點擊以下勢力板塊，查看「天下三分」之地理實力與弱勢分析</p>
+                        </div>
+
+                        <!-- Responsive SVG Map container -->
+                        <div class="w-full max-w-[500px] h-[350px]">
+                            <svg viewBox="0 0 500 350" class="w-full h-full">
+                                <!-- Background canvas -->
+                                <rect width="500" height="350" fill="#faf7f0" />
+                                
+                                <!-- CAOWEI Zone (Light elegant red) -->
+                                <path d="M 50,50 L 250,30 L 450,40 L 420,180 L 220,160 L 120,170 Z" 
+                                      class="map-zone" fill="#fcf3f2" stroke="#a63a2b" stroke-width="1.5" fill-opacity="0.8"
+                                      onclick="showMapInfo('wei')" />
+                                <text x="240" y="100" fill="#2c2621" font-family="'Ma Shan Zheng', cursive" font-size="28" class="pointer-events-none opacity-80 font-bold">曹魏</text>
+                                
+                                <!-- SHU HAN Zone (Light elegant green) -->
+                                <path d="M 40,180 L 190,175 L 210,250 L 180,320 L 50,300 Z" 
+                                      class="map-zone" fill="#f0f7f2" stroke="#2e7d32" stroke-width="1.5" fill-opacity="0.8"
+                                      onclick="showMapInfo('shu')" />
+                                <text x="110" y="240" fill="#2c2621" font-family="'Ma Shan Zheng', cursive" font-size="28" class="pointer-events-none opacity-80 font-bold">蜀漢</text>
+                                
+                                <!-- SUN WU Zone (Light elegant blue) -->
+                                <path d="M 230,175 L 430,190 L 450,310 L 260,320 L 220,245 Z" 
+                                      class="map-zone" fill="#f0f4fa" stroke="#1565c0" stroke-width="1.5" fill-opacity="0.8"
+                                      onclick="showMapInfo('wu')" />
+                                <text x="320" y="250" fill="#2c2621" font-family="'Ma Shan Zheng', cursive" font-size="28" class="pointer-events-none opacity-80 font-bold">孫吳</text>
+
+                                <!-- City points and routes -->
+                                <!-- Longzhong -->
+                                <circle cx="210" cy="155" r="4.5" fill="#a63a2b" />
+                                <text x="215" y="152" fill="#5c5246" font-size="10.5" class="pointer-events-none font-bold">隆中</text>
+                                <!-- Chengdu -->
+                                <circle cx="100" cy="210" r="4.5" fill="#a63a2b" />
+                                <text x="105" y="213" fill="#5c5246" font-size="10.5" class="pointer-events-none font-bold">成都 (漢中)</text>
+                                <!-- Qishan / Expedition Path -->
+                                <path d="M 100,210 L 140,160" stroke="#a63a2b" stroke-width="2" stroke-dasharray="4,4" fill="none" class="animate-pulse" />
+                                <polygon points="140,160 135,165 142,165" fill="#a63a2b" />
+                                <text x="145" y="175" fill="#a63a2b" font-size="9.5" class="pointer-events-none font-bold">北伐路線</text>
+                            </svg>
+                        </div>
+                        <p class="text-xs text-[#a63a2b] mt-2 italic font-bold"><i class="fa-solid fa-circle-exclamation"></i> 點擊地圖區塊可顯示該政權在出師表中的地理形勢分析！</p>
+                    </div>
+
+                    <!-- Right: Info Panel dynamically changing -->
+                    <div class="w-full lg:w-2/5 flex flex-col justify-between">
+                        <div class="bg-[#faf7f0] rounded-xl p-5 border border-[#e3dac9] h-full flex flex-col justify-between">
+                            <div>
+                                <h4 class="text-md font-bold text-[#8e7343] border-b border-[#e3dac9] pb-2 mb-4 flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-info"></i> 地理與戰局形勢分析
+                                </h4>
+                                <div id="map-info-placeholder" class="text-sm text-[#5c5246] space-y-4">
+                                    <p class="font-bold text-[#2c2621] text-base">諸葛亮點評形勢：「今天下三分，益州疲弊。」</p>
+                                    <p class="leading-relaxed text-xs">
+                                        益州（蜀漢政權所在地）雖為天府之國，但地處偏僻、連年遭遇大戰，人力物力皆為三國之中最弱（疲弊）。諸葛亮提出北伐，其核心目的即是希望主動出擊，以攻為守，挽回弱勢。
+                                    </p>
+                                    <div class="bg-white p-3 rounded border border-[#e3dac9] text-xs space-y-2 mt-4">
+                                        <p class="font-bold text-[#a63a2b]">💡 請點擊左側地圖上的三個國家（曹魏、蜀漢、孫吳）以獲取更詳細的背景分析與對應原文解說。</p>
+                                    </div>
+                                </div>
+                                <div id="map-info-content" class="hidden text-sm text-[#5c5246] space-y-4">
+                                    <h5 id="info-country-name" class="font-bold text-lg text-[#2c2621]"></h5>
+                                    <div class="bg-white p-3 rounded border border-[#e3dac9] text-xs">
+                                        <strong class="text-[#a63a2b]">《出師表》提及要點：</strong>
+                                        <p id="info-country-mention" class="mt-1 italic text-[#2c2621] font-bold"></p>
+                                    </div>
+                                    <p id="info-country-desc" class="text-xs leading-relaxed"></p>
+                                </div>
+                            </div>
+                            <div class="mt-6 border-t border-[#e3dac9] pt-4">
+                                <h5 class="text-xs font-bold text-[#2c2621] mb-2">五月渡瀘與平定南方之戰</h5>
+                                <p class="text-[11px] text-[#7c705f] leading-relaxed">
+                                    文中提及「五月渡瀘，深入不毛」，是指在北伐前，諸葛亮親自帶兵征討蜀國南部的叛亂（今雲南一帶之孟獲），確保大後方安定、物資和軍隊充足後，才正式出師北伐。這體現了諸葛亮「治軍謹慎、無後顧之憂」的特點。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: CHARACTERS (群英譜) -->
+        <section id="tab-characters" class="tab-content">
+            <div class="bg-white rounded-xl border border-[#e3dac9] p-6 mb-6 ink-glow">
+                <div class="border-b border-[#e3dac9] pb-3 mb-6">
+                    <h3 class="text-xl font-bold text-[#2c2621] font-calligraphy tracking-wider">宮中與營中之賢臣群英譜</h3>
+                    <p class="text-xs text-[#7c705f] mt-1">諸葛亮臨行前向後主劉禪大力舉薦的賢良志士，是保障蜀國內政穩定的基石。</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Card 1 -->
+                    <div class="bg-[#faf7f0] rounded-lg border border-[#e3dac9] p-4 flex flex-col justify-between hover:border-[#a63a2b] transition-all">
+                        <div>
+                            <span class="bg-[#a63a2b]/10 text-[#a63a2b] text-[10px] px-2 py-0.5 rounded font-bold uppercase">宮中侍臣</span>
+                            <h4 class="text-base font-bold text-[#2c2621] mt-2 mb-1">郭攸之、費禕、董允</h4>
+                            <p class="text-xs text-[#7c705f] mb-3">官職：侍中、侍郎</p>
+                            <p class="text-xs text-[#5c5246] leading-relaxed">
+                                此皆良實，志慮忠純，是以先帝簡拔以遺陛下。諸葛亮叮囑宮中之事，「事無大小，悉以咨之」。
+                            </p>
+                        </div>
+                        <div class="border-t border-[#e3dac9] pt-2 mt-4 text-[11px] text-[#a63a2b] font-bold">
+                            <strong>好處：</strong> 裨補闕漏，有所廣益。
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-[#faf7f0] rounded-lg border border-[#e3dac9] p-4 flex flex-col justify-between hover:border-[#a63a2b] transition-all">
+                        <div>
+                            <span class="bg-emerald-100 text-[#1b5e20] text-[10px] px-2 py-0.5 rounded font-bold uppercase">營中武將</span>
+                            <h4 class="text-base font-bold text-[#2c2621] mt-2 mb-1">向寵</h4>
+                            <p class="text-xs text-[#7c705f] mb-3">官職：中部督（將軍）</p>
+                            <p class="text-xs text-[#5c5246] leading-relaxed">
+                                性行淑均，曉暢軍事，曾試用於昔日，先帝稱之曰「能」。諸葛亮推薦其管理軍旅。
+                            </p>
+                        </div>
+                        <div class="border-t border-[#e3dac9] pt-2 mt-4 text-[11px] text-[#2e7d32] font-bold">
+                            <strong>好處：</strong> 行陣和睦，優劣所得。
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-[#faf7f0] rounded-lg border border-[#e3dac9] p-4 flex flex-col justify-between hover:border-[#a63a2b] transition-all">
+                        <div>
+                            <span class="bg-amber-100 text-[#7f5f00] text-[10px] px-2 py-0.5 rounded font-bold uppercase">開國先帝</span>
+                            <h4 class="text-base font-bold text-[#2c2621] mt-2 mb-1">劉備 (先帝)</h4>
+                            <p class="text-xs text-[#7c705f] mb-3">地位：開國之君</p>
+                            <p class="text-xs text-[#5c5246] leading-relaxed">
+                                雖已崩殂，但文中提及十三次之多，是諸葛亮說服後主最重要之精神支柱。
+                            </p>
+                        </div>
+                        <div class="border-t border-[#e3dac9] pt-2 mt-4 text-[11px] text-[#b28900] font-bold">
+                            <strong>象徵：</strong> 知遇之恩、不懈奮鬥之遺志。
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-[#faf7f0] rounded-lg border border-[#e3dac9] p-4 flex flex-col justify-between hover:border-[#a63a2b] transition-all">
+                        <div>
+                            <span class="bg-blue-100 text-[#0d47a1] text-[10px] px-2 py-0.5 rounded font-bold uppercase">守成後主</span>
+                            <h4 class="text-base font-bold text-[#2c2621] mt-2 mb-1">劉禪 (後主)</h4>
+                            <p class="text-xs text-[#7c705f] mb-3">地位：蜀漢幼主</p>
+                            <p class="text-xs text-[#5c5246] leading-relaxed">
+                                讀者本人。有偏信、妄自菲薄之傾向，需要諸葛亮如臣如長輩般谆谆教誨。
+                            </p>
+                        </div>
+                        <div class="border-t border-[#e3dac9] pt-2 mt-4 text-[11px] text-[#1565c0] font-bold">
+                            <strong>告誡：</strong> 諮諏善道，深追先帝遺詔。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: TEXT & TRANSLATION -->
+        <section id="tab-text" class="tab-content">
+            <!-- Interleaved Text and Translation -->
+            <div class="bg-white rounded-xl border border-[#e3dac9] p-6 mb-6 ink-glow">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-[#e3dac9] pb-3 mb-6">
+                    <h3 class="text-xl font-bold text-[#2c2621] font-calligraphy tracking-wider">《出師表》段落逐層對照與互動譯文</h3>
+                    <div class="flex gap-2 text-xs">
+                        <button onclick="toggleTranslation(true)" class="px-3 py-1.5 bg-[#a63a2b] text-white rounded font-bold shadow-sm">顯示全部譯文</button>
+                        <button onclick="toggleTranslation(false)" class="px-3 py-1.5 bg-[#faf7f0] text-[#5c5246] border border-[#e3dac9] rounded font-bold shadow-sm">隱藏譯文</button>
+                    </div>
+                </div>
+
+                <div class="space-y-8 max-h-[60vh] overflow-y-auto pr-2">
+                    <!-- Para 1 -->
+                    <div class="border-l-2 border-[#a63a2b] pl-4 space-y-2">
+                        <span class="text-xs bg-[#a63a2b]/10 text-[#a63a2b] px-2 py-0.5 rounded font-bold">第一段：分析時局形勢與勸勉廣開言路</span>
+                        <p class="text-base md:text-lg text-[#2c2621] font-bold leading-relaxed tracking-wider font-serif-tc">
+                            先帝創業未半，而中道崩殂；今天下三分，益州疲弊，此誠危急存亡之秋也。然侍衛之臣不懈於內，忠志之士忘身於外者，蓋追先帝之殊遇，欲報之於陛下也。誠宜開張聖聽，以光先帝遺德，恢弘志士之氣；不宜妄自菲薄，引喻失義，以塞忠諫之路也。
+                        </p>
+                        <p class="translation-text text-sm text-[#5c5246] italic leading-relaxed bg-[#faf7f0] p-3 rounded border border-[#e3dac9]/55">
+                            先帝（劉備）創立帝業還未完成一半，就中途去世了；現在天下分裂為三，我們蜀漢實力疲弱困頓，這實在是國家生死存亡的危急關頭啊。然而，朝廷中服侍守衛的臣子在國內毫不懈怠，忠心報國的將士在外捨身忘死，這大概都是因為感念先帝對他們的特殊厚遇，想要報答在陛下您的身上啊。陛下實在應該廣開言路，廣泛聽取臣下的意見，來發揚光大先帝遺留的美德，弘揚有志之士的意氣；不應該隨便看輕自己，說出不合情理的話，以致阻塞了忠臣前來進諫的道路。
+                        </p>
+                    </div>
+
+                    <!-- Para 2 -->
+                    <div class="border-l-2 border-[#a63a2b] pl-4 space-y-2">
+                        <span class="text-xs bg-[#a63a2b]/10 text-[#a63a2b] px-2 py-0.5 rounded font-bold">第二段：提出法度建議：賞罰分明、宮府一體</span>
+                        <p class="text-base md:text-lg text-[#2c2621] font-bold leading-relaxed tracking-wider font-serif-tc">
+                            宮中、府中，俱為一體；陟罰臧否，不宜異同。若有作奸犯科及為忠善者，宜付有司論其刑賞，以昭陛下平明之理；不宜偏私，使內外異法也。
+                        </p>
+                        <p class="translation-text text-sm text-[#5c5246] italic leading-relaxed bg-[#faf7f0] p-3 rounded border border-[#e3dac9]/55">
+                            皇宮內廷與丞相官署，都是同一個整體；升遷、處罰、讚揚、批評，標準不應該有所不同。如果有做壞事、觸犯法律條文的人，或者做好事、盡忠行善的人，都應該交給專責的官員去判定其應得的刑罰或賞賜，以顯示陛下您公正嚴明的治理方針；不應該心存偏袒私心，使得宮內和宮外有不同的法度。
+                        </p>
+                    </div>
+
+                    <!-- Para 3-5 -->
+                    <div class="border-l-2 border-[#a63a2b] pl-4 space-y-2">
+                        <span class="text-xs bg-[#a63a2b]/10 text-[#a63a2b] px-2 py-0.5 rounded font-bold">第三至五段：舉薦內政與軍事賢臣、總結親賢遠佞教訓</span>
+                        <p class="text-base md:text-lg text-[#2c2621] font-bold leading-relaxed tracking-wider font-serif-tc">
+                            侍中、侍郎郭攸之、費禕、董允等，此皆良實，志慮忠純，是以先帝簡拔以遺陛下。愚以為宮中之事，事無大小，悉以咨之，然後施行，必能裨補闕漏，有所廣益。將軍向寵，性行淑均，曉暢軍事，試用於昔日，先帝稱之曰能，是以眾議舉寵為督。愚以為營中之事，悉以咨之，必能使行陣和睦，優劣所得。親賢臣，遠小人，此先漢所以興隆也；親小人，遠賢臣，此後漢所以傾頹也。
+                        </p>
+                        <p class="translation-text text-sm text-[#5c5246] italic leading-relaxed bg-[#faf7f0] p-3 rounded border border-[#e3dac9]/55">
+                            侍中郭攸之、費禕、侍郎董允等人，都是善良誠實的人，他們的志向和心思都忠誠純潔，因此先帝選拔他們留給陛下。我認為宮中的事務，不論大小，都應該諮詢他們，然後去執行，這樣必定能彌補漏洞和缺失，獲得更大的益處。將軍向寵，性格品行善良公正，精通軍事，過去試用他時，先帝稱讚他有才能，因此大家商議推舉他為中部督。我認為軍營中的事務，都應該詢問他，必定能使軍隊和睦，才能不一的人都能得到妥善的安排。親近賢臣，遠離小人，這是西漢之所以興盛的原因；親近小人，遠離賢臣，這是東漢之所以衰亡的關鍵。
+                        </p>
+                    </div>
+
+                    <!-- Para 6 -->
+                    <div class="border-l-2 border-[#a63a2b] pl-4 space-y-2">
+                        <span class="text-xs bg-[#a63a2b]/10 text-[#a63a2b] px-2 py-0.5 rounded font-bold">第六段：自敘坎坷身世、感激先帝知遇之恩與出師意願</span>
+                        <p class="text-base md:text-lg text-[#2c2621] font-bold leading-relaxed tracking-wider font-serif-tc">
+                            臣本布衣，躬耕於南陽，苟全性命於亂世，不求聞達於諸侯。先帝不以臣卑鄙，猥自枉屈，三顧臣於草廬之中，諮臣以當世之事，由是感激，遂許先帝以驅馳。後值傾覆，受任於敗軍之際，奉命於危難之間，爾來二十有一年矣。先帝知臣謹慎，故臨崩寄臣以大事也。受命以來，夙夜憂歎，恐託付不效，以傷先帝之明。故五月渡瀘，深入不毛。今南方已定，兵甲已足，當獎率三軍，北定中原，庶竭駑鈍，攘除姦凶，興復漢室，還於舊都。此臣所以報先帝而忠陛下之職分也。
+                        </p>
+                        <p class="translation-text text-sm text-[#5c5246] italic leading-relaxed bg-[#faf7f0] p-3 rounded border border-[#e3dac9]/55">
+                            我本來只是個平民，在南陽親自耕作，只求在亂世中苟且保全性命，不求在諸侯中名聲顯赫。先帝不嫌棄我身分卑微、見識淺薄，竟然降低身分委屈自己，三次到草廬中拜訪我，向我諮詢當今天下的形勢；我因此十分感激，於是答應為先帝奔走效勞。後來遇到軍事上的大失敗（如長坂坡大敗），我在軍隊潰敗之際接受了重任，在國家危急關頭奉命出使（聯吳抗曹），從那時到現在已經有二十一年了。先帝知道我處事謹慎，因此臨終前把國家大事託付給我。自從接受遺命以來，我日夜憂慮嘆息，生怕不能完成先帝的囑託，以致損害了先帝知人善任的賢明。因此我在五月渡過瀘水，深入荒涼不毛之地平定叛亂。如今南方已經平定，軍隊裝備已經充足，應當激勵並率領三軍北伐，收復中原，希望能夠竭盡我微薄低劣的才能，消滅奸詐凶惡的曹魏，興復漢室江山，回到舊日首都洛陽。這是我用來報答先帝並效忠陛下的本分和職責啊。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Word Quiz in Text Tab -->
+            <div class="bg-white rounded-xl border border-[#e3dac9] p-6 text-sm ink-glow">
+                <h4 class="text-md font-bold text-[#2c2621] mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-[#a63a2b]"></i> 核心「文言字詞解」互動卡（點擊查看答案）
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Quiz Box 1 -->
+                    <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9] hover:border-[#a63a2b] transition cursor-pointer" onclick="toggleVocabulary(this)">
+                        <span class="text-xs text-[#a63a2b] font-bold block">「崩殂」</span>
+                        <p class="font-bold my-1 text-[#2c2621]">「先帝創業未半，而中道崩殂」</p>
+                        <p class="vocab-ans hidden text-xs text-[#2e7d32] mt-2 font-bold border-t border-[#e3dac9] pt-2">
+                            答案：古代帝王死亡的委婉說法。崩：天子死；殂：死亡。
+                        </p>
+                    </div>
+                    <!-- Quiz Box 2 -->
+                    <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9] hover:border-[#a63a2b] transition cursor-pointer" onclick="toggleVocabulary(this)">
+                        <span class="text-xs text-[#a63a2b] font-bold block">「卑鄙」</span>
+                        <p class="font-bold my-1 text-[#2c2621]">「先帝不以臣卑鄙，猥自枉屈」</p>
+                        <p class="vocab-ans hidden text-xs text-[#2e7d32] mt-2 font-bold border-t border-[#e3dac9] pt-2">
+                            答案：卑：身分卑微；鄙：見識淺陋。（古今異義詞，非指道德敗壞）。
+                        </p>
+                    </div>
+                    <!-- Quiz Box 3 -->
+                    <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9] hover:border-[#a63a2b] transition cursor-pointer" onclick="toggleVocabulary(this)">
+                        <span class="text-xs text-[#a63a2b] font-bold block">「陟罰臧否」</span>
+                        <p class="font-bold my-1 text-[#2c2621]">「陟罰臧否，不宜異同」</p>
+                        <p class="vocab-ans hidden text-xs text-[#2e7d32] mt-2 font-bold border-t border-[#e3dac9] pt-2">
+                            答案：陟：晉升；罰：懲罰；臧：表揚好的；否：處分壞的。意為賞善罰惡。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: METHODS (寫作手法與修辭) -->
+        <section id="tab-methods" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Left: Rhetorical Devices -->
+                <div class="bg-white rounded-xl border border-[#e3dac9] p-6 space-y-6 ink-glow">
+                    <div class="border-b border-[#e3dac9] pb-3">
+                        <h3 class="text-lg font-bold text-[#2c2621] font-calligraphy tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-gears text-[#a63a2b]"></i> 核心寫作手法詳解
+                        </h3>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9]">
+                            <h4 class="text-sm font-bold text-[#2c2621] flex items-center justify-between">
+                                <span>1. 寓情於議 (第一部分：建議)</span>
+                                <span class="text-xs bg-[#a63a2b]/10 text-[#a63a2b] px-2 py-0.5 rounded font-bold">理中含情</span>
+                            </h4>
+                            <p class="text-xs text-[#5c5246] mt-2 leading-relaxed">
+                                第一至五段雖是政治性的進諫（提議廣開言路、賞罰公平、推薦賢能），但諸葛亮在論述中多次提到「先帝」，將報答劉備知遇之恩的<strong>深厚情感</strong>融入在生硬的政治規勸之中，使論說顯得既理直氣壯又極具感染力。
+                            </p>
+                        </div>
+
+                        <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9]">
+                            <h4 class="text-sm font-bold text-[#2c2621] flex items-center justify-between">
+                                <span>2. 寓情於敘 (第二部分：敘事)</span>
+                                <span class="text-xs bg-amber-100 text-[#7f5f00] px-2 py-0.5 rounded font-bold">感激追懷</span>
+                            </h4>
+                            <p class="text-xs text-[#5c5246] mt-2 leading-relaxed">
+                                第六段回顧自己「臣本布衣」的身世以及「三顧草廬」和「白帝城託孤」的往事。敘事並非為了表功，而是為了向幼主剖白自己二十一年來受恩感激的心靈軌跡，表明北伐是為了報效先帝恩義。
+                            </p>
+                        </div>
+
+                        <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9]">
+                            <h4 class="text-sm font-bold text-[#2c2621] flex items-center justify-between">
+                                <span>3. 對比手法：興亡關鍵在於用人</span>
+                                <span class="text-xs bg-blue-100 text-[#0d47a1] px-2 py-0.5 rounded font-bold">史例對照</span>
+                            </h4>
+                            <p class="text-xs text-[#5c5246] mt-2 leading-relaxed">
+                                原文：<strong>「親賢臣，遠小人，此先漢所以興隆也；親小人，遠賢臣，此後漢所以傾頹也。」</strong><br>
+                                諸葛亮以此歷史事實作對比，說明任人唯賢是國家興亡、社稷安危的絕對關鍵，有力勸勉後主要親近賢臣、重用他所推薦的人才。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Figures of Speech -->
+                <div class="bg-white rounded-xl border border-[#e3dac9] p-6 space-y-6 ink-glow">
+                    <div class="border-b border-[#e3dac9] pb-3">
+                        <h3 class="text-lg font-bold text-[#2c2621] font-calligraphy tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-paintbrush text-[#a63a2b]"></i> 精選修辭手法
+                        </h3>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9] space-y-2">
+                            <span class="text-[#8e7343] font-bold text-xs">【對偶】</span>
+                            <p class="text-xs text-[#2c2621] font-bold italic">「侍衛之臣不懈於內，忠志之士忘身於外。」</p>
+                            <p class="text-xs text-[#2c2621] font-bold italic">「受任於敗軍之際，奉命於危難之間。」</p>
+                            <p class="text-[11px] text-[#7c705f]">
+                                <strong>分析：</strong> 句式結構完美對稱，不僅音節鏗鏘有力，而且極大地增強了文章的悲壯語氣與文學感染力。
+                            </p>
+                        </div>
+
+                        <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9] space-y-2">
+                            <span class="text-[#8e7343] font-bold text-xs">【排比】</span>
+                            <p class="text-xs text-[#2c2621] font-bold italic">「北定中原，庶竭駑鈍，攘除姦凶，興復漢室，還於舊都。」</p>
+                            <p class="text-[11px] text-[#7c705f]">
+                                <strong>分析：</strong> 一氣呵成地羅列出北伐的戰略任務和終極目標，充分展示了諸葛亮克服萬難、必勝的政治豪情。
+                            </p>
+                        </div>
+
+                        <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9] space-y-2">
+                            <span class="text-[#8e7343] font-bold text-xs">【借代】</span>
+                            <p class="text-xs text-[#2c2621] font-bold italic">「臣本布衣」之「布衣」借代平民；「兵甲已足」之「兵甲」借代武器裝備。</p>
+                            <p class="text-[11px] text-[#7c705f]">
+                                <strong>分析：</strong> 使用貼切、形象的代稱，免去了平鋪直敘，增加了文言表達的形象性。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: QUIZ & EVALUATION -->
+        <section id="tab-quiz" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Interactive MCQ Quiz -->
+                <div class="lg:col-span-7 bg-white rounded-xl border border-[#e3dac9] p-6 space-y-6 ink-glow">
+                    <div class="border-b border-[#e3dac9] pb-3">
+                        <h3 class="text-lg font-bold text-[#2c2621] font-calligraphy tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-square-check text-[#a63a2b]"></i> 課堂即時評估測驗 (DSE常見真題)
+                        </h3>
+                        <p class="text-xs text-[#7c705f] mt-1">請作答以下精心挑選的模擬題目，考驗你對文章的掌握程度：</p>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div id="quiz-box" class="space-y-6">
+                        <!-- Q1 -->
+                        <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9] space-y-3">
+                            <span class="bg-[#a63a2b] text-white text-[10px] px-2 py-0.5 rounded font-bold">問題 1 (選擇題)</span>
+                            <p class="text-sm font-bold text-[#2c2621]">諸葛亮在《出師表》第一段提到「先帝創業未半而中道崩殂」及「益州疲弊」，其游說策略最主要是：</p>
+                            <div class="space-y-2 text-xs">
+                                <label class="flex items-center gap-3 p-2 rounded hover:bg-[#eae3d2] cursor-pointer transition">
+                                    <input type="radio" name="q1" value="A" class="accent-[#a63a2b]">
+                                    <span>(A) 宣示武功，暗示蜀漢不需要任何外援</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-2 rounded hover:bg-[#eae3d2] cursor-pointer transition">
+                                    <input type="radio" name="q1" value="B" class="accent-[#a63a2b]" checked>
+                                    <span>(B) 營造極度的危急感，激發幼主的警惕性，使其願意「開張聖聽」</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-2 rounded hover:bg-[#eae3d2] cursor-pointer transition">
+                                    <input type="radio" name="q1" value="C" class="accent-[#a63a2b]">
+                                    <span>(C) 表明北伐必勝，魏國已不戰自潰</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9] space-y-3">
+                            <span class="bg-[#a63a2b] text-white text-[10px] px-2 py-0.5 rounded font-bold">問題 2 (複選題)</span>
+                            <p class="text-sm font-bold text-[#2c2621]">綜合全文，後主劉禪有哪些令人擔憂的性格缺點？（可多選）</p>
+                            <div class="space-y-2 text-xs">
+                                <label class="flex items-center gap-3 p-2 rounded hover:bg-[#eae3d2] cursor-pointer transition">
+                                    <input type="checkbox" name="q2" value="1" class="accent-[#a63a2b]" checked>
+                                    <span>① 妄自菲薄，缺乏自信，容易引喻失義</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-2 rounded hover:bg-[#eae3d2] cursor-pointer transition">
+                                    <input type="checkbox" name="q2" value="2" class="accent-[#a63a2b]" checked>
+                                    <span>② 可能偏私宮中宦官，造成「內外異法」賞罰不公</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-2 rounded hover:bg-[#eae3d2] cursor-pointer transition">
+                                    <input type="checkbox" name="q2" value="3" class="accent-[#a63a2b]">
+                                    <span>③ 拒絕任用向寵等軍事賢才，兵權旁落</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="bg-[#faf7f0] p-4 rounded border border-[#e3dac9] space-y-3">
+                            <span class="bg-[#a63a2b] text-white text-[10px] px-2 py-0.5 rounded font-bold">問題 3 (問答分析題)</span>
+                            <p class="text-sm font-bold text-[#2c2621]">諸葛亮在第 6 段憶述「三顧草廬」等往事，其用意為何？</p>
+                            <textarea id="q3-ans" class="w-full h-24 bg-white border border-[#e3dac9] rounded p-2 text-xs text-[#3c352d] focus:outline-none focus:border-[#a63a2b]" placeholder="請輸入您的答案分析..."></textarea>
+                        </div>
+
+                        <button onclick="checkQuiz()" class="w-full py-3 bg-[#a63a2b] hover:bg-[#be4332] text-white font-bold rounded transition shadow-sm hover:shadow-md">
+                            遞交答案並查看詳盡分析
+                        </button>
+                    </div>
+
+                    <!-- Quiz Results Panel -->
+                    <div id="quiz-result" class="hidden bg-[#faf7f0] p-5 rounded border border-[#a63a2b] space-y-4">
+                        <h4 class="text-md font-bold text-[#8e7343] flex items-center gap-2">
+                            <i class="fa-solid fa-square-poll-vertical"></i> 評估報告與標準題解分析
+                        </h4>
+                        <div class="text-xs text-[#5c5246] space-y-3 leading-relaxed">
+                            <p><strong>問題 1 答案：<span class="text-[#2e7d32] font-bold">B</span></strong></p>
+                            <p class="pl-4 border-l border-[#e3dac9]">分析：諸葛亮指出「先帝崩殂」和「益州疲弊」，是客觀的危機，用意在於震醒昏庸的幼主，隨後引導他聽取意見，這是一招精妙的逆向思維游說技巧。</p>
+                            
+                            <p><strong>問題 2 答案：<span class="text-[#2e7d32] font-bold">①、② </span></strong></p>
+                            <p class="pl-4 border-l border-[#e3dac9]">分析：③是錯誤的，諸葛亮在文中對向寵讚譽有加（「眾議舉寵為督」），說明後主並未排斥將領，主要擔憂在於其容易聽信宮中小人、處事偏袒不公。</p>
+
+                            <p><strong>問題 3 官方評分要點 (DSE常規題)：</strong></p>
+                            <p class="pl-4 border-l border-amber-600 text-[#7c705f]">
+                                1. <strong>表白心跡與表明忠心：</strong>說明自己出身寒微、無意名利，是先帝厚恩感化才出山，證明自己對國家的熱愛與對先帝的報恩是出自肺腑之言。<br>
+                                2. <strong>拉近君臣距離、動之以情：</strong>提及「二十有一年」的創業艱難，喚醒幼主對先帝恩德的追憶，令勸勉更具長輩的溫情與感召力。<br>
+                                3. <strong>激勵幼主奮發：</strong>以「先帝不以臣卑鄙」暗示先帝的知人善任，勸誡劉禪身為繼任者應像先帝一樣虛懷若谷。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: High-frequency exam questions (DSE Tips) -->
+                <div class="lg:col-span-5 bg-white rounded-xl border border-[#e3dac9] p-6 space-y-6 ink-glow">
+                    <div class="border-b border-[#e3dac9] pb-3">
+                        <h3 class="text-lg font-bold text-[#2c2621] font-calligraphy tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-lightbulb text-amber-600 animate-pulse"></i> DSE 文言必備重點複習
+                        </h3>
+                    </div>
+
+                    <div class="space-y-4 text-xs text-[#5c5246]">
+                        <!-- Tip 1 -->
+                        <div class="bg-[#faf7f0] p-3 rounded border border-[#e3dac9] space-y-2">
+                            <span class="text-[#a63a2b] font-bold">🎯 先帝「十三次」出現的象徵意義：</span>
+                            <p class="leading-relaxed">
+                                在本文中，諸葛亮不斷提起「先帝」，這是一石二鳥之策：
+                                <br>1. <strong>對劉禪：</strong> 搬出先帝的遺志（如三顧茅廬、臨終託孤），對劉禪施加孝道心理壓力，迫使他不敢怠慢。
+                                <br>2. <strong>對將士：</strong> 提起「先帝之殊遇」，能極大地喚醒文臣武將對於劉備的感念，凝聚早已渙散的軍心。
+                            </p>
+                        </div>
+
+                        <!-- Tip 2 -->
+                        <div class="bg-[#faf7f0] p-3 rounded border border-[#e3dac9] space-y-2">
+                            <span class="text-[#a63a2b] font-bold">🎯 諸葛亮的「雙重身分」與語氣轉變：</span>
+                            <p class="leading-relaxed">
+                                諸葛亮既是<strong>丞相（臣子）</strong>，又是<strong>託孤重臣（長輩）</strong>。
+                                <br>- 當他論及「宮府一體、陟罰臧否」等國法公務時，語氣是<strong>嚴厲、不容置疑</strong>的（長輩口吻）。
+                                <br>- 當他談及自己身世與北伐使命時，則變成了<strong>誠惶誠恐、報恩圖報</strong>（臣子口吻），兩種身分切換得天衣無縫，既守了君臣禮節，又達到了勸戒實效。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#f2ede0] border-t border-[#e3dac9] py-6 text-center text-xs text-[#5c5246] mt-auto">
+        <p>© 2026 《出師表》中學經典範文教學專題。本學習筆記由 <b>Gemini</b> 提供技術支持。</p>
+        <p class="mt-1 text-[11px] text-[#a63a2b] font-serif-tc">「讀《出師表》而不流涕者，其人必不忠。」—— 謝枋得《文章軌範》</p>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT FOR PAGE CONTROLS -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Deactivate all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-[#a63a2b]', 'text-white', 'font-bold');
+                btn.classList.add('text-[#5c5246]', 'hover:bg-[#eae3d2]');
+            });
+
+            // Show target tab
+            const targetTab = document.getElementById('tab-' + tabId);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+
+            // Activate target button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-[#5c5246]', 'hover:bg-[#eae3d2]');
+                activeBtn.classList.add('bg-[#a63a2b]', 'text-white', 'font-bold');
+            }
+        }
+
+        // Map Info Display
+        const mapData = {
+            wei: {
+                name: "曹魏政權 (北方)",
+                mention: "「攘除姦凶，興復漢室，還於舊都」",
+                desc: "魏國佔領中原，土地最廣、兵馬最盛，也是《出師表》中所稱的「姦凶」（指篡漢的曹氏）。諸葛亮決意北伐北定中原，其終極戰略目標就是消滅曹魏，克復洛陽（舊都）。"
+            },
+            shu: {
+                name: "蜀漢政權 (西南益州)",
+                mention: "「今天下三分，益州疲弊，此誠危急存亡之秋也。」",
+                desc: "蜀漢偏安西南，因經歷了荊州失守、關羽夷陵慘敗，實力大傷。然而因為先帝創業精神以及將士感恩，朝廷「侍衛之臣不懈於內，忠志之士忘身於外」，這也是唯一能出師北伐的人性基石。"
+            },
+            wu: {
+                name: "孫吳政權 (江南地區)",
+                mention: "「今天下三分」",
+                desc: "孫吳據守長江中下游地區，是三國形勢中舉足輕重的一方。在北伐之前，蜀國通過派遣使者與東吳重修舊好，達成了共同抗魏的盟約，因此諸葛亮在出師表中並未將吳國列為敵對戰略目標，而是全力對付北方曹魏。"
+            }
+        };
+
+        function showMapInfo(countryCode) {
+            const placeholder = document.getElementById('map-info-placeholder');
+            const content = document.getElementById('map-info-content');
+            const nameEl = document.getElementById('info-country-name');
+            const mentionEl = document.getElementById('info-country-mention');
+            const descEl = document.getElementById('info-country-desc');
+
+            const data = mapData[countryCode];
+            if (data) {
+                placeholder.classList.add('hidden');
+                content.classList.remove('hidden');
+                nameEl.textContent = data.name;
+                mentionEl.textContent = data.mention;
+                descEl.textContent = data.desc;
+            }
+        }
+
+        // Toggle translation view
+        function toggleTranslation(show) {
+            const transTexts = document.querySelectorAll('.translation-text');
+            transTexts.forEach(el => {
+                if (show) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+        }
+
+        // Vocabulary pop answers
+        function toggleVocabulary(card) {
+            const answer = card.querySelector('.vocab-ans');
+            if (answer) {
+                answer.classList.toggle('hidden');
+            }
+        }
+
+        // Check interactive quiz results
+        function checkQuiz() {
+            const results = document.getElementById('quiz-result');
+            results.classList.remove('hidden');
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
